@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layar Klasik — Nonton Film Klasik Gratis &amp; Legal</title>
+  <meta name="description" content="Nonton film klasik domain publik gratis dan legal: Night of the Living Dead, Nosferatu, Metropolis, The General, dan lainnya. Tanpa langganan, tanpa unduhan — streaming langsung dari Internet Archive.">
+  <meta property="og:title" content="Layar Klasik — Nonton Film Klasik Gratis &amp; Legal">
+  <meta property="og:description" content="Film klasik domain publik, gratis ditonton. Streaming legal dari Internet Archive.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <!--
+    ADSENSE: setelah akun Google AdSense disetujui, hapus komentar di bawah ini
+    dan ganti ca-pub-XXXXXXXXXXXXXXXX dengan Publisher ID kamu.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div>
+        <div class="logo">LAYAR <span>KLASIK</span></div>
+        <p class="tagline">Film klasik domain publik — gratis, legal, tanpa langganan.</p>
+      </div>
+      <div class="header-spacer"></div>
+      <span class="header-note">100% Legal &middot; Sumber: Internet Archive</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SLOT IKLAN: Banner atas (leaderboard 728x90) -->
+    <!-- ADSENSE: tempel kode unit iklan AdSense di dalam div ini, lalu hapus <span class="ad-label"> dan <small> di bawah. -->
+    <div class="ad-slot ad-leaderboard" data-ad-slot="header-leaderboard" data-ad-format="leaderboard">
+      <div>
+        <span class="ad-label">Ruang Iklan — Header (728&times;90)</span>
+        <small>Tempel kode Google AdSense di sini</small>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" class="search-box" placeholder="Cari judul film…" aria-label="Cari film">
+      <div class="genre-filters" id="genreFilters" role="group" aria-label="Filter genre"></div>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+
+    <section class="film-grid" id="filmGrid" aria-label="Daftar film"></section>
+    <p class="empty-state" id="emptyState" hidden>Tidak ada film yang cocok. Coba kata kunci atau genre lain.</p>
+
+    <!-- SLOT IKLAN: Tengah halaman (banner 970x90) -->
+    <!-- ADSENSE: tempel kode unit iklan AdSense di dalam div ini, lalu hapus <span class="ad-label"> dan <small> di bawah. -->
+    <div class="ad-slot ad-banner" data-ad-slot="midpage-banner" data-ad-format="banner">
+      <div>
+        <span class="ad-label">Ruang Iklan — Tengah Halaman (970&times;90)</span>
+        <small>Tempel kode Google AdSense di sini</small>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- SLOT IKLAN: Banner footer (970x90) -->
+      <!-- ADSENSE: tempel kode unit iklan AdSense di dalam div ini, lalu hapus <span class="ad-label"> dan <small> di bawah. -->
+      <div class="ad-slot ad-banner" data-ad-slot="footer-banner" data-ad-format="banner">
+        <div>
+          <span class="ad-label">Ruang Iklan — Footer (970&times;90)</span>
+          <small>Tempel kode Google AdSense di sini</small>
+        </div>
+      </div>
+
+      <h2>Tentang Layar Klasik</h2>
+      <p>Semua film di situs ini berstatus <strong>domain publik</strong> — masa hak ciptanya sudah berakhir — sehingga boleh ditonton dan dibagikan secara gratis dan legal. Film-filmnya di-streaming langsung dari <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>, perpustakaan digital nirlaba yang melestarikan film-film klasik.</p>
+      <p>Kami tidak meng-host file film apa pun di server ini. Jika ada film yang menurutmu tidak seharusnya ada di sini, silakan hubungi kami dan kami akan meninjaunya.</p>
+      <p>&copy; 2026 Layar Klasik. Poster dan pemutar video milik Internet Archive.</p>
+    </div>
+  </footer>
+
+  <script src="films.js"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById("filmGrid");
+      var searchInput = document.getElementById("searchInput");
+      var genreFilters = document.getElementById("genreFilters");
+      var resultCount = document.getElementById("resultCount");
+      var emptyState = document.getElementById("emptyState");
+      var activeGenre = "Semua";
+
+      var genres = ["Semua"].concat(
+        FILMS.map(function (f) { return f.genre; }).filter(function (g, i, arr) { return arr.indexOf(g) === i; })
+      );
+
+      genres.forEach(function (g) {
+        var btn = document.createElement("button");
+        btn.className = "genre-btn" + (g === activeGenre ? " active" : "");
+        btn.textContent = g;
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          activeGenre = g;
+          genreFilters.querySelectorAll(".genre-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          render();
+        });
+        genreFilters.appendChild(btn);
+      });
+
+      function cardHTML(f) {
+        return (
+          '<article class="film-card">' +
+            '<a href="watch.html?film=' + encodeURIComponent(f.id) + '">' +
+              '<div class="poster-wrap">' +
+                '<div class="poster-fallback">' + escapeHtml(f.title) + '</div>' +
+                '<img src="' + posterUrl(f) + '" alt="Poster ' + escapeHtml(f.title) + '" loading="lazy" onerror="this.classList.add(\'hidden\')">' +
+              '</div>' +
+              '<div class="film-info">' +
+                '<h2 class="film-title">' + escapeHtml(f.title) + '</h2>' +
+                '<div class="film-meta">' + f.year + ' &middot; ' + durationLabel(f.durationMin) + '</div>' +
+                '<span class="genre-tag">' + escapeHtml(f.genre) + '</span>' +
+                '<p class="film-synopsis">' + escapeHtml(f.synopsis) + '</p>' +
+              '</div>' +
+            '</a>' +
+          '</article>'
+        );
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function render() {
+        var q = searchInput.value.trim().toLowerCase();
+        var list = FILMS.filter(function (f) {
+          var okGenre = activeGenre === "Semua" || f.genre === activeGenre;
+          var okQuery = !q || f.title.toLowerCase().indexOf(q) !== -1 || f.synopsis.toLowerCase().indexOf(q) !== -1;
+          return okGenre && okQuery;
+        });
+        grid.innerHTML = list.map(cardHTML).join("");
+        emptyState.hidden = list.length > 0;
+        resultCount.textContent = "Menampilkan " + list.length + " dari " + FILMS.length + " film klasik gratis";
+      }
+
+      searchInput.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

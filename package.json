@@ -1,0 +1,1 @@
+{"description":"Website nonton film klasik domain publik gratis & legal — streaming via Internet Archive, siap deploy di Altare.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"layar-klasik","scripts":{"start":"node server.js"},"version":"1.0.0"}
